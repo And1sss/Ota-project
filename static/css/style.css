@@ -1,0 +1,98 @@
+/* ===== Base ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Containers ===== */
+.container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ===== Messages ===== */
+.flash-success {
+    color: #155724;
+    background: #d4edda;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.flash-info {
+    color: #0c5460;
+    background: #d1ecf1;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.flash-warning {
+    color: #856404;
+    background: #fff3cd;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+/* ===== Forms ===== */
+form {
+    margin-bottom: 15px;
+}
+
+input, select, button {
+    padding: 6px 8px;
+    margin: 4px 0;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ===== Tables ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f0f0f0;
+}
+
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* ===== Actions ===== */
+.actions a {
+    margin-right: 8px;
+}
+
+.actions form {
+    display: inline;
+}

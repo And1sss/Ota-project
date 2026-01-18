@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <h1>{{ title }}</h1>
+
+  <form method="post">
+    {{ form.hidden_tag() }}
+
+    <p>
+      {{ form.provider_id.label }}<br>
+      {{ form.provider_id() }}<br>
+      {% for err in form.provider_id.errors %}
+        <span style="color:red;">{{ err }}</span><br>
+      {% endfor %}
+    </p>
+
+    <p>
+      {{ form.category.label }}<br>
+      {{ form.category() }}<br>
+      {% for err in form.category.errors %}
+        <span style="color:red;">{{ err }}</span><br>
+      {% endfor %}
+    </p>
+
+    <p>
+      {{ form.title.label }}<br>
+      {{ form.title(size=50) }}<br>
+      {% for err in form.title.errors %}
+        <span style="color:red;">{{ err }}</span><br>
+      {% endfor %}
+    </p>
+
+    <p>
+      {{ form.price.label }}<br>
+      {{ form.price(step="0.01") }}<br>
+      {% for err in form.price.errors %}
+        <span style="color:red;">{{ err }}</span><br>
+      {% endfor %}
+    </p>
+
+    <p>
+      {{ form.currency.label }}<br>
+      {{ form.currency() }}<br>
+      {% for err in form.currency.errors %}
+        <span style="color:red;">{{ err }}</span><br>
+      {% endfor %}
+    </p>
+
+    <p>
+      {{ form.is_active() }} {{ form.is_active.label }}
+    </p>
+
+    <p>
+      {{ form.submit() }}
+      <a href="{{ url_for('services_list') }}">Отмена</a>
+    </p>
+  </form>
+</body>
+</html>
