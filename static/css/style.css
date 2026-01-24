@@ -96,3 +96,39 @@ tr:nth-child(even) {
 .actions form {
     display: inline;
 }
+
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    th {
+        background: #eee;
+    }
+
+    td {
+        border: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .container {
+        padding: 10px;
+    }
+}
+
+a, button {
+    transition: all 0.2s ease;
+}
+
+a:hover, button:hover {
+    opacity: 0.7;
+}
+
+tr:hover {
+    background-color: #eef5ff;
+}
+
+
+
+
+
