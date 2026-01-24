@@ -17,9 +17,15 @@ db = SQLAlchemy()
 
 class Provider(db.Model):
     __tablename__ = "providers"
+    __table_args__ = (
+        db.Index("ix_providers_name", "name"),
+        db.Index("ix_providers_type", "type"),
+        db.Index("ix_providers_is_active", "is_active"),
+    )
+
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(120), nullable=False)
-    type = db.Column(db.String(30), nullable=False)  
+    type = db.Column(db.String(30), nullable=False)
     is_active = db.Column(db.Boolean, default=True)
 
 
@@ -38,17 +44,20 @@ class AdminUser(db.Model):
 
 class Service(db.Model):
     __tablename__ = "services"
-    id = db.Column(db.Integer, primary_key=True)
+    __table_args__ = (
+        db.Index("ix_services_title", "title"),
+        db.Index("ix_services_category", "category"),
+        db.Index("ix_services_provider_id", "provider_id"),
+        db.Index("ix_services_is_active", "is_active"),
+    )
 
+    id = db.Column(db.Integer, primary_key=True)
     provider_id = db.Column(db.Integer, db.ForeignKey("providers.id"), nullable=False)
     provider = db.relationship("Provider", backref=db.backref("services", lazy=True))
-
-    category = db.Column(db.String(30), nullable=False)  
+    category = db.Column(db.String(30), nullable=False)
     title = db.Column(db.String(160), nullable=False)
-
     price = db.Column(db.Float, nullable=False, default=0.0)
     currency = db.Column(db.String(10), nullable=False, default="RUB")
-
     is_active = db.Column(db.Boolean, default=True)
 
 

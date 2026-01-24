@@ -128,6 +128,20 @@ tr:hover {
     background-color: #eef5ff;
 }
 
+input, select, button {
+    padding: 6px 8px;
+    margin-top: 4px;
+    width: 100%;
+    max-width: 400px;
+}
+
+label {
+    font-weight: bold;
+}
+
+/* UI построен без использования растровых изображений.
+   Все элементы интерфейса реализованы средствами CSS,
+   что снижает вес страниц и ускоряет загрузку. */
 
 
 
